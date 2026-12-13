@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CycleKeep 消耗品週期</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap">
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>CycleKeep</h1>
+      <p>家裡的消耗品，用到哪了</p>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" class="btn ghost" id="undo-btn" disabled>復原</button>
+      <button type="button" class="btn primary" id="add-item-btn">新增品項</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="shopping" id="shopping" hidden aria-live="polite">
+      <h2>該補貨了</h2>
+      <ul id="shopping-list"></ul>
+    </section>
+
+    <div class="shelf-head">
+      <h2 class="visually-hidden">品項</h2>
+      <label class="toggle">
+        <input type="checkbox" id="show-archived">
+        顯示已停用的品項
+      </label>
+    </div>
+
+    <ol class="shelves" id="shelves" aria-label="品項清單"></ol>
+
+    <div class="empty" id="empty" hidden>
+      <p>還沒有任何品項。先新增一樣家裡正在用的東西，例如洗手乳。</p>
+      <button type="button" class="btn primary" data-action="add-item">新增品項</button>
+    </div>
+  </main>
+
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-head">
+      <h2 id="dialog-title"></h2>
+      <button type="button" class="icon-btn" data-action="close" aria-label="關閉">×</button>
+    </div>
+    <div class="dialog-body" id="dialog-body"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

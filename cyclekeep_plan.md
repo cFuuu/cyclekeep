@@ -193,11 +193,12 @@
 ## 6. 分階段開發藍圖（Roadmap）
 
 ### Phase 1：核心引擎與個人版 TG Bot（MVP）
-* [ ] 建立專案架構、資料庫模型（SQLAlchemy + Alembic）與 Docker Compose 設定。
-* [ ] 實作 Core Service：品項管理、多地點開瓶、自訂倍率、備品加減、區段次數計算邏輯。
+* [x] 建立專案架構、資料庫模型（SQLAlchemy + Alembic）與 Docker Compose 設定。
+* [x] 實作 Core Service：品項管理、多地點開瓶、自訂倍率、備品加減、區段次數計算邏輯。
 * [ ] 實作 Telegram Bot 基本指令（`/start`、`/add`、`/open`、`/list`、`/items`、`/undo`）與 Inline Keyboard 操作，含白名單存取控制。
-* [ ] 實作基本結算流程（用完即重算 `avg_normalized_uses`，以「今天」結算並計入平均）。
-* [ ] Core 單元測試（`pytest`）。
+* [x] 實作基本結算流程（用完即重算 `avg_normalized_uses`，以「今天」結算並計入平均）。
+* [x] Core 單元測試（`pytest`）。
+* [x] 本機網頁介面（Task 1.7，提前自 Phase 3）：`FastAPI` JSON API + 靜態前端，只綁定 `127.0.0.1`，與 Bot 同一程序執行並共用資料；以 `frontend-design` skill 設計，Playwright E2E 測試（`tests/e2e/`）。
 
 ### Phase 2：進階紀錄與自訂提醒排程
 * [ ] 實作「補登實際用完日期」與「排除異常值（不計入平均）」選項。

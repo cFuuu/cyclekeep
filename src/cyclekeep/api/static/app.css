@@ -1,0 +1,236 @@
+/* CycleKeep：瓷磚白底、石板墨字、皂液藍綠為液面，琥珀代表該補貨、磚紅代表已超過預估 */
+:root {
+  --tile: #eef2f0;
+  --tile-line: #d5dedb;
+  --ink: #1f2a30;
+  --ink-soft: #55656d;
+  --glass: #ffffff;
+  --soap: #3e7c8c;
+  --soap-light: #a9cdd5;
+  --amber: #c8902a;
+  --amber-light: #f2dcae;
+  --brick: #b5473a;
+  --paused: #9aa7ad;
+
+  --font-label: "LXGW WenKai TC", "Kaiti TC", "DFKai-SB", "BiauKai", serif;
+  --font-body: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, sans-serif;
+
+  /* 字級：1.25 倍級距 */
+  --fs-sm: 0.8rem;
+  --fs-base: 1rem;
+  --fs-md: 1.25rem;
+  --fs-lg: 1.563rem;
+  --fs-xl: 1.953rem;
+  --fs-xxl: 2.441rem;
+}
+
+* { box-sizing: border-box; }
+
+/* hidden 屬性優先於各元件的 display 設定 */
+[hidden] { display: none !important; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--tile);
+  /* 淡淡的瓷磚格線 */
+  background-image:
+    linear-gradient(var(--tile-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--tile-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+}
+
+h1, h2, h3 { margin: 0; font-weight: 700; line-height: 1.25; }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+:focus-visible { outline: 3px solid var(--soap); outline-offset: 2px; }
+
+/* ---------- 頂部 ---------- */
+.topbar {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem;
+  flex-wrap: wrap;
+  max-width: 72rem; margin: 0 auto; padding: 2rem 1.25rem 1rem;
+}
+.brand h1 { font-family: var(--font-label); font-size: var(--fs-xxl); letter-spacing: 0.02em; }
+.brand p { margin: 0; color: var(--ink-soft); }
+.topbar-actions { display: flex; gap: 0.5rem; }
+
+/* ---------- 按鈕 ---------- */
+.btn {
+  font: inherit; font-size: var(--fs-base);
+  border: 2px solid var(--ink); border-radius: 999px;
+  padding: 0.45rem 1.1rem; cursor: pointer;
+  background: var(--glass); color: var(--ink);
+  min-height: 2.5rem;
+}
+.btn.primary { background: var(--ink); color: var(--glass); }
+.btn.ghost { border-color: transparent; background: transparent; text-decoration: underline; text-underline-offset: 3px; }
+.btn.warn { border-color: var(--brick); color: var(--brick); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn.small { padding: 0.2rem 0.8rem; min-height: 2rem; font-size: var(--fs-sm); }
+.icon-btn {
+  font-size: var(--fs-lg); line-height: 1; border: 0; background: none; cursor: pointer;
+  width: 2.5rem; height: 2.5rem; border-radius: 50%; color: var(--ink);
+}
+
+main { max-width: 72rem; margin: 0 auto; padding: 0 1.25rem 4rem; }
+
+/* ---------- 購物清單 ---------- */
+.shopping {
+  background: var(--amber-light);
+  border-left: 6px solid var(--amber);
+  padding: 0.9rem 1.2rem; margin-bottom: 1.5rem;
+}
+.shopping h2 { font-family: var(--font-label); font-size: var(--fs-md); }
+.shopping ul { margin: 0.3rem 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; }
+.shopping li { display: flex; align-items: center; gap: 0.5rem; }
+
+.shelf-head { display: flex; justify-content: flex-end; margin-bottom: 0.5rem; }
+.toggle { display: inline-flex; gap: 0.4rem; align-items: center; color: var(--ink-soft); font-size: var(--fs-sm); cursor: pointer; }
+
+/* ---------- 層架 ---------- */
+.shelves { list-style: none; margin: 0; padding: 0; }
+.shelf {
+  display: grid; grid-template-columns: minmax(12rem, 16rem) 1fr; gap: 1.5rem;
+  align-items: end;
+  padding: 1.5rem 0 0;
+}
+/* 層板：每個品項下方一條有厚度的板子 */
+.shelf::after {
+  content: ""; grid-column: 1 / -1; height: 10px; margin-top: -0.4rem;
+  background: var(--ink); border-radius: 2px;
+  box-shadow: 0 6px 0 -2px var(--tile-line);
+}
+.shelf.archived { opacity: 0.55; }
+
+.label-card { padding-bottom: 1rem; }
+.label-card button.name {
+  font-family: var(--font-label); font-size: var(--fs-xl); font-weight: 700;
+  background: none; border: 0; padding: 0; color: var(--ink); cursor: pointer; text-align: left;
+  text-decoration: underline; text-decoration-color: var(--tile-line); text-underline-offset: 6px;
+}
+.label-card button.name:hover { text-decoration-color: var(--ink); }
+.meta { margin: 0.25rem 0 0; color: var(--ink-soft); font-size: var(--fs-sm); }
+.stock { display: flex; align-items: center; gap: 0.4rem; margin-top: 0.35rem; font-size: var(--fs-sm); }
+.stock-dots { display: inline-flex; gap: 3px; }
+.stock-dots i { box-sizing: border-box; flex: none; width: 8px; height: 14px; border-radius: 3px 3px 2px 2px; background: var(--soap); display: block; }
+.stock-dots i.missing { background: transparent; border: 1.5px dashed var(--ink-soft); }
+.flag { display: inline-block; margin-top: 0.4rem; font-size: var(--fs-sm); font-weight: 700; padding: 0.05rem 0.6rem; border-radius: 999px; }
+.flag.buy { background: var(--amber); color: var(--ink); }
+.flag.soon { background: var(--soap-light); color: var(--ink); }
+
+.bottles { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: flex-end; padding-bottom: 0.4rem; }
+
+/* ---------- 瓶子（本頁唯一的視覺重點） ---------- */
+.bottle {
+  display: grid; justify-items: center; gap: 0.2rem;
+  background: none; border: 0; padding: 0.25rem; cursor: pointer; color: var(--ink);
+  font: inherit; width: 7.5rem; border-radius: 0.75rem;
+}
+.bottle svg { width: 64px; height: 108px; overflow: visible; }
+.bottle .glass { fill: var(--glass); stroke: none; }
+.bottle .outline { fill: none; stroke: var(--ink); stroke-width: 2.5; }
+.bottle .liquid { fill: var(--soap); transition: y 0.6s ease, height 0.6s ease; }
+.bottle.soon .liquid { fill: var(--amber); }
+.bottle.overdue .outline { stroke: var(--brick); stroke-dasharray: 5 4; }
+.bottle.paused .liquid { fill: var(--paused); }
+.bottle.unknown .liquid { fill: url(#unknown-fill); }
+.bottle .loc { font-size: var(--fs-sm); color: var(--ink-soft); }
+.bottle .days { font-family: var(--font-label); font-size: var(--fs-md); font-weight: 700; line-height: 1.2; }
+.bottle.overdue .days { color: var(--brick); }
+.bottle .sub { font-size: var(--fs-sm); color: var(--ink-soft); line-height: 1.3; text-align: center; }
+.bottle:hover .outline { stroke-width: 3.5; }
+
+.bottle.add .glass { fill: transparent; stroke: var(--ink-soft); stroke-dasharray: 6 5; }
+.bottle.add .plus { stroke: var(--ink-soft); stroke-width: 3; stroke-linecap: round; }
+
+.empty { text-align: center; padding: 4rem 1rem; color: var(--ink-soft); }
+
+/* ---------- 對話框 ---------- */
+dialog {
+  width: min(40rem, calc(100vw - 1.5rem)); max-height: calc(100vh - 2rem);
+  border: 2px solid var(--ink); border-radius: 1rem; padding: 0;
+  color: var(--ink); background: var(--glass);
+}
+dialog::backdrop { background: rgb(31 42 48 / 0.45); }
+dialog[open] { animation: rise 0.18s ease-out; }
+@keyframes rise { from { transform: translateY(12px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+.dialog-head {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 1.25rem 0.5rem; position: sticky; top: 0; background: var(--glass); z-index: 1;
+}
+.dialog-head h2 { font-family: var(--font-label); font-size: var(--fs-xl); }
+.dialog-body { padding: 0 1.25rem 1.25rem; }
+.dialog-body section { padding: 1rem 0; border-top: 1px solid var(--tile-line); }
+.dialog-body section:first-child { border-top: 0; padding-top: 0.25rem; }
+.dialog-body h3 { font-size: var(--fs-md); margin-bottom: 0.6rem; }
+
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 0.2rem 1rem; margin: 0; }
+.facts dt { color: var(--ink-soft); }
+.facts dd { margin: 0; }
+
+form.stack { display: grid; gap: 0.8rem; }
+form.inline { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: flex-end; }
+.field { display: grid; gap: 0.2rem; }
+.field > span { font-size: var(--fs-sm); color: var(--ink-soft); }
+.field small { color: var(--ink-soft); font-size: var(--fs-sm); }
+.check { display: flex; gap: 0.5rem; align-items: center; cursor: pointer; }
+input, select {
+  font: inherit; color: var(--ink); background: var(--glass);
+  border: 1.5px solid var(--ink-soft); border-radius: 0.5rem;
+  padding: 0.4rem 0.6rem; min-height: 2.5rem; min-width: 0;
+}
+input[type="number"] { width: 7rem; }
+input[type="checkbox"] { min-height: auto; width: 1.1rem; height: 1.1rem; accent-color: var(--soap); }
+.row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.chip {
+  font: inherit; font-size: var(--fs-sm); padding: 0.2rem 0.8rem; border-radius: 999px;
+  border: 1.5px solid var(--ink-soft); background: var(--glass); cursor: pointer;
+}
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--glass); border-color: var(--ink); }
+.error { color: var(--brick); font-size: var(--fs-sm); margin: 0; min-height: 1.2em; }
+
+.cycle-row { display: flex; justify-content: space-between; align-items: center; gap: 0.8rem; padding: 0.4rem 0; }
+
+table.history { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+table.history th, table.history td { text-align: left; padding: 0.35rem 0.4rem; border-bottom: 1px solid var(--tile-line); }
+table.history th { color: var(--ink-soft); font-weight: 400; }
+table.history tr.excluded td { color: var(--paused); text-decoration: line-through; }
+.history-wrap { overflow-x: auto; }
+
+/* ---------- 提示訊息 ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: 1.5rem; transform: translate(-50%, calc(100% + 2rem));
+  background: var(--ink); color: var(--glass); padding: 0.6rem 1.2rem; border-radius: 999px;
+  transition: transform 0.25s ease, visibility 0.25s; max-width: calc(100vw - 2rem); z-index: 10;
+  visibility: hidden;
+}
+.toast.show { transform: translate(-50%, 0); visibility: visible; }
+.toast.error { background: var(--brick); }
+
+/* ---------- 手機 ---------- */
+@media (max-width: 40rem) {
+  .topbar { padding-top: 1.25rem; }
+  .brand h1 { font-size: var(--fs-xl); }
+  .shelf { grid-template-columns: 1fr; gap: 0.5rem; }
+  .label-card { padding-bottom: 0; }
+  .bottles { gap: 0.5rem; }
+  .bottle { width: 6.25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

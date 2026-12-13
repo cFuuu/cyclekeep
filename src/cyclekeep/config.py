@@ -21,6 +21,19 @@ class Settings(BaseSettings):
     timezone: str = "Asia/Taipei"
     # 歷史平均取最近幾筆有效週期
     avg_window: int = Field(default=5, ge=1)
+    # 有 token 時是否啟動 Bot（本機只想測網頁、避免與容器內 Bot 衝突時設為 false）
+    bot_enabled: bool = True
+    # 網頁介面；預設只綁定本機，不對外開放
+    web_host: str = "127.0.0.1"
+    web_port: int = 8000
+    # 網頁使用的資料擁有者；未設定時使用白名單中最小的 User ID，與 Bot 共用資料
+    web_owner_id: int | None = None
+
+    @property
+    def owner_id(self) -> int:
+        if self.web_owner_id is not None:
+            return self.web_owner_id
+        return min(self.allowed_user_ids) if self.allowed_user_ids else 0
 
     @field_validator("allowed_user_ids", mode="before")
     @classmethod
