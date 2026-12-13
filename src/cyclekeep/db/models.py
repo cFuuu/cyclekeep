@@ -86,7 +86,8 @@ class Item(Base):
     purchase_snooze_until: Mapped[datetime | None] = mapped_column(UTCDateTime)
     created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utcnow)
 
-    cycles: Mapped[list["Cycle"]] = relationship(back_populates="item")
+    # passive_deletes：刪除品項時交由資料庫 ON DELETE CASCADE 處理
+    cycles: Mapped[list["Cycle"]] = relationship(back_populates="item", passive_deletes=True)
 
 
 class Cycle(Base):
