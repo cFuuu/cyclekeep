@@ -553,8 +553,7 @@ $("#show-archived").addEventListener("change", (e) => { state.showArchived = e.t
 dialog().addEventListener("close", () => {
   if (state.dialog) { state.dialogSeq += 1; state.dialog = null; }
 });
-// 點擊對話框外的背景關閉
-dialog().addEventListener("click", (e) => { if (e.target === dialog()) closeDialog(); });
+// 不支援點背景關閉：填表時容易誤觸而遺失輸入，只能用 × 或 Esc 關閉
 
 (async function init() {
   installSvgDefs();
