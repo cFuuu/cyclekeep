@@ -62,7 +62,7 @@ async def test_full_flow(client):
     assert data["stock_qty"] == 3
 
     dash = (await client.get("/api/dashboard")).json()
-    assert "用完" in dash["undo"]["summary"]
+    assert "用罄" in dash["undo"]["summary"]
 
     r = await client.post("/api/undo", json={"action_id": dash["undo"]["action_id"]})
     assert r.status_code == 200

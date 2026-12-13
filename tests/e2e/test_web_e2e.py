@@ -77,7 +77,7 @@ def close_dialog(page) -> None:
 
 def test_full_flow(page):
     expect = sync_api.expect
-    expect(page.get_by_text("還沒有任何品項")).to_be_visible()
+    expect(page.get_by_text("尚無品項")).to_be_visible()
 
     # 新增品項
     page.locator("#add-item-btn").click()
@@ -94,15 +94,15 @@ def test_full_flow(page):
     open_form.locator("[name=location]").fill("浴室")
     ten_days_ago = (dt.date.today() - dt.timedelta(days=10)).isoformat()
     open_form.locator("[name=date]").fill(ten_days_ago)
-    open_form.get_by_role("button", name="開瓶").click()
-    expect_toast(page, "已開瓶：洗手乳（浴室）")
-    expect(page.locator("#dialog")).to_contain_text("備品")
+    open_form.get_by_role("button", name="開封").click()
+    expect_toast(page, "已開封：洗手乳（浴室）")
+    expect(page.locator("#dialog")).to_contain_text("庫存")
     close_dialog(page)
 
     bottle = page.locator(".bottle", has_text="浴室")
     # 開瓶時間為當天 00:00，剩餘天數依測試當下時刻落在 19~20 天
-    expect(bottle).to_contain_text(re.compile(r"剩 (19|20) 天"))
-    expect(page.locator(".shelf")).to_contain_text("備品 1")
+    expect(bottle).to_contain_text(re.compile(r"剩餘 (19|20) 天"))
+    expect(page.locator(".shelf")).to_contain_text("庫存 1")
 
     # 調整頻率：每週 14 次 = 每日 2 次 → 剩 60 次需 30 天
     bottle.click()
@@ -113,7 +113,7 @@ def test_full_flow(page):
     expect_toast(page, "已更新頻率")
     expect(page.locator("#dialog")).to_contain_text("每日 2 次")
     close_dialog(page)
-    expect(bottle).to_contain_text(re.compile(r"剩 (29|30) 天"))
+    expect(bottle).to_contain_text(re.compile(r"剩餘 (29|30) 天"))
 
     # 補貨 +2
     page.get_by_role("button", name="洗手乳", exact=True).click()
@@ -122,26 +122,26 @@ def test_full_flow(page):
     restock.get_by_role("button", name="補貨").click()
     expect_toast(page, "已補貨 +2：洗手乳")
     close_dialog(page)
-    expect(page.locator(".shelf")).to_contain_text("備品 3")
+    expect(page.locator(".shelf")).to_contain_text("庫存 3")
 
     # 用完並開新瓶
     bottle.click()
-    page.locator("#complete-form").get_by_role("button", name="記錄用完").click()
-    expect_toast(page, "已記錄用完，並開了新瓶")
+    page.locator("#complete-form").get_by_role("button", name="標記用罄").click()
+    expect_toast(page, "已標記用罄並開封新品")
     close_dialog(page)
-    expect(page.locator(".shelf")).to_contain_text("備品 2")
+    expect(page.locator(".shelf")).to_contain_text("庫存 2")
     page.get_by_role("button", name="洗手乳", exact=True).click()
     expect(page.locator("table.history tbody tr")).to_have_count(1)
     close_dialog(page)
 
     # 復原上一步（用完並開新瓶）
     page.locator("#undo-btn").click()
-    expect(page.locator("#dialog")).to_contain_text("即將復原：用完：洗手乳（浴室），並開新瓶")
-    page.get_by_role("button", name="復原這一步").click()
-    expect_toast(page, "已復原：用完：洗手乳（浴室），並開新瓶")
-    expect(page.locator(".shelf")).to_contain_text("備品 3")
+    expect(page.locator("#dialog")).to_contain_text("即將復原：用罄：洗手乳（浴室），並開封新品")
+    page.get_by_role("button", name="確認復原").click()
+    expect_toast(page, "已復原：用罄：洗手乳（浴室），並開封新品")
+    expect(page.locator(".shelf")).to_contain_text("庫存 3")
     page.get_by_role("button", name="洗手乳", exact=True).click()
-    expect(page.locator("#dialog")).to_contain_text("還沒有用完的紀錄")
+    expect(page.locator("#dialog")).to_contain_text("尚無用罄紀錄")
 
 
 def test_error_message_shown(page):

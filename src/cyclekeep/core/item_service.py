@@ -88,7 +88,7 @@ async def create_item(
         name=name,
         default_daily_rate=rate,
         lead_time_days=_check_non_negative(lead_time_days, "提前提醒天數"),
-        stock_qty=_check_non_negative(stock_qty, "初始備品數"),
+        stock_qty=_check_non_negative(stock_qty, "初始庫存數"),
         safety_stock=_check_non_negative(safety_stock, "安全庫存"),
         initial_est_uses=_est_uses(est_days, rate),
     )

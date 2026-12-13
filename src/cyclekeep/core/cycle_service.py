@@ -152,7 +152,7 @@ async def open_cycle(
     now = _now(now)
     start_at = start_at or now
     if start_at > now + CLOCK_SKEW:
-        raise InvalidInputError("開瓶時間不可晚於現在")
+        raise InvalidInputError("開封時間不可晚於現在")
     item = await get_item(session, owner_id, item_id)
     location = _clean_location(location)
     rec = ActionRecorder(session)
@@ -166,7 +166,7 @@ async def open_cycle(
         daily_rate=daily_rate,
     )
     await rec.commit_action(
-        owner_id, ActionType.OPEN_CYCLE, f"開瓶：{item.name}（{location}，{cycle.size_multiplier:g}x）"
+        owner_id, ActionType.OPEN_CYCLE, f"開封：{item.name}（{location}，{cycle.size_multiplier:g}x）"
     )
     return cycle
 
@@ -234,11 +234,11 @@ async def complete_cycle(
     end_at = end_at or now
     cycle = await get_cycle(session, owner_id, cycle_id)
     if cycle.status != CycleStatus.ACTIVE:
-        raise ConflictError("此週期已經結算過了")
+        raise ConflictError("此週期已結算")
     if end_at < cycle.start_at:
-        raise InvalidInputError("用完時間不可早於開瓶時間")
+        raise InvalidInputError("用罄時間不可早於開封時間")
     if end_at > now + CLOCK_SKEW:
-        raise InvalidInputError("用完時間不可晚於現在")
+        raise InvalidInputError("用罄時間不可晚於現在")
     if open_new:
         new_multiplier = _check_multiplier(new_multiplier)
 
@@ -268,8 +268,8 @@ async def complete_cycle(
             daily_rate=_last_nonzero_rate(cycle),
         )
 
-    summary = f"用完：{item.name}（{cycle.location}）"
+    summary = f"用罄：{item.name}（{cycle.location}）"
     if new_cycle is not None:
-        summary += "，並開新瓶"
+        summary += "，並開封新品"
     await rec.commit_action(owner_id, ActionType.COMPLETE_CYCLE, summary)
     return CompleteResult(cycle, new_cycle)

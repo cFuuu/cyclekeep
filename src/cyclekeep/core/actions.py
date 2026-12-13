@@ -112,7 +112,7 @@ async def undo(session: AsyncSession, owner_id: int, action_id: int | None = Non
     """
     log = await _latest(session, owner_id)
     if log is None:
-        raise NotFoundError("沒有可以復原的操作")
+        raise NotFoundError("無可復原的操作")
     if action_id is not None and log.id != action_id:
         raise NotFoundError("要復原的操作已不是最新一筆，請重新確認")
 
