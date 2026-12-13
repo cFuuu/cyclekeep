@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# 環境變數與機敏資料
+.env
+
+# 本機資料庫與備份
+data/
+*.db
+*.db-journal
+backups/
+
+# 編輯器
+.vscode/
+.idea/
