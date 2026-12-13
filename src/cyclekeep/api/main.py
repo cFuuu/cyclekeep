@@ -218,7 +218,7 @@ def create_app(settings: Settings, sessionmaker: async_sessionmaker[AsyncSession
             if body.start_date < datetime.now(tz).date():
                 start_at = datetime.combine(body.start_date, time(0, 0), tzinfo=tz)
             elif body.start_date > datetime.now(tz).date():
-                raise InvalidInputError("開瓶日期不可晚於今天")
+                raise InvalidInputError("開封日期不可晚於今天")
         await cycle_service.open_cycle(
             session,
             owner_id,

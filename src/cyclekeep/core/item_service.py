@@ -165,16 +165,16 @@ async def restock(session: AsyncSession, owner_id: int, item_id: int, qty: int =
 
 async def adjust_stock(session: AsyncSession, owner_id: int, item_id: int, new_qty: int) -> Item:
     """盤點：直接設定目前備品數量。"""
-    new_qty = _check_non_negative(new_qty, "備品數量")
+    new_qty = _check_non_negative(new_qty, "庫存數量")
     item = await get_item(session, owner_id, item_id)
     delta = new_qty - item.stock_qty
     if delta == 0:
-        raise InvalidInputError("備品數量沒有變化")
+        raise InvalidInputError("庫存數量沒有變化")
     rec = ActionRecorder(session)
     rec.touch(item)
     item.stock_qty = new_qty
     rec.created(StockLog(item_id=item.id, delta=delta, reason=StockReason.ADJUSTMENT))
-    await rec.commit_action(owner_id, ActionType.ADJUST_STOCK, f"盤點備品為 {new_qty}：{item.name}")
+    await rec.commit_action(owner_id, ActionType.ADJUST_STOCK, f"盤點庫存為 {new_qty}：{item.name}")
     return item
 
 
