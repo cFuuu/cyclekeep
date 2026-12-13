@@ -1,0 +1,13 @@
+# 預設以 LF 存入 repository 並於工作目錄使用 LF，避免容器內執行時因 CRLF 出錯
+* text=auto eol=lf
+
+# Windows 專用腳本保留 CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# 二進位檔
+*.db binary
+*.png binary
+*.jpg binary
+*.ico binary
