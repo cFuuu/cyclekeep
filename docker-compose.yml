@@ -1,0 +1,14 @@
+services:
+  app:
+    build: .
+    image: cyclekeep:latest
+    env_file: .env
+    environment:
+      # 資料庫固定放在 named volume，不掛載 Windows 路徑
+      DB_URL: sqlite+aiosqlite:////data/cyclekeep.db
+    volumes:
+      - cyclekeep-data:/data
+    restart: unless-stopped
+
+volumes:
+  cyclekeep-data:

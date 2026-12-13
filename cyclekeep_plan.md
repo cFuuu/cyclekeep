@@ -231,19 +231,21 @@ cyclekeep/
 ├── alembic/                    # 資料庫遷移腳本
 ├── tests/                      # pytest 單元測試
 └── src/
-    ├── config.py               # 環境變數讀取
-    ├── db/
-    │   ├── session.py          # DB 連線設定
-    │   └── models.py           # SQLAlchemy 資料表定義
-    ├── core/                   # 【核心業務層，與介面完全解耦】
-    │   ├── calculator.py       # 區段次數、倍率換算、剩餘天數推算
-    │   ├── item_service.py     # 品項與備品庫存操作
-    │   └── cycle_service.py    # 開瓶、頻率變更、結算與補登
-    ├── scheduler/
-    │   └── jobs.py             # APScheduler 每日提醒掃描任務
-    ├── bot/                    # 【Phase 1-2: Telegram Bot 介面層】
-    │   ├── main.py
-    │   ├── handlers/           # 指令與按鈕回呼處理
-    │   └── keyboards/          # Inline Keyboard 排版
-    └── api/                    # 【Phase 3: FastAPI 網頁後端預留】
-        └── main.py
+    └── cyclekeep/               # src-layout 套件
+        ├── __main__.py          # 進入點（python -m cyclekeep）
+        ├── config.py            # 環境變數讀取
+        ├── db/
+        │   ├── session.py       # DB 連線設定
+        │   └── models.py        # SQLAlchemy 資料表定義
+        ├── core/                # 【核心業務層，與介面完全解耦】
+        │   ├── calculator.py    # 區段次數、倍率換算、剩餘天數推算
+        │   ├── item_service.py  # 品項與備品庫存操作
+        │   └── cycle_service.py # 開瓶、頻率變更、結算與補登
+        ├── scheduler/
+        │   └── jobs.py          # APScheduler 每日提醒掃描任務
+        ├── bot/                 # 【Phase 1-2: Telegram Bot 介面層】
+        │   ├── main.py
+        │   ├── handlers/        # 指令與按鈕回呼處理
+        │   └── keyboards/       # Inline Keyboard 排版
+        └── api/                 # 【Phase 3: FastAPI 網頁後端預留】
+            └── main.py
